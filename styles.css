@@ -140,3 +140,45 @@ body{background:#030406!important;color:var(--text)}
 .focus-island[data-tree="oak"] .focus-tree i{height:65px;width:10px;background:linear-gradient(90deg,#4d3b2c,#94745a,#4b3929)}
 .focus-island[data-tree="pine"] .focus-tree b{border-bottom-color:#304d38}
 .focus-island[data-tree="pine"] .focus-tree em{border-bottom-color:#65866b}
+
+/* HOME DASHBOARD REDESIGN */
+#view-home{display:flex;flex-direction:column;gap:15px}
+.home-welcome{display:flex;align-items:flex-end;justify-content:space-between;padding:7px 2px 4px}
+.home-welcome h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,9vw,43px);font-weight:400;line-height:1.05;letter-spacing:-.045em;margin:0;color:#f1f1f3}
+.home-welcome h1 span{color:#aebd9e}
+.home-daymark{width:65px;height:65px;flex:0 0 65px;border-radius:22px;background:linear-gradient(145deg,#15151a,#08080a);border:1px solid #282830;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c5d4ad;gap:3px;box-shadow:0 8px 24px #0003}
+.home-daymark span{font-size:20px}.home-daymark small{font-size:7px;letter-spacing:.14em;line-height:1.3;text-align:center}
+.home-forest-card{padding:13px;border-radius:25px;background:linear-gradient(145deg,#101014,#070709);border:1px solid #25252c;box-shadow:0 16px 34px #0003}
+.home-forest-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 2px 12px}
+.home-forest-heading h2,.home-today h2,.home-projects h2{font-family:Georgia,serif;font-size:20px;font-weight:400;letter-spacing:-.02em;margin:0}
+.forest-level-pill{white-space:nowrap;font-size:8px;letter-spacing:.1em;color:#bdc8b4;background:#131a14;border:1px solid #30372f;padding:8px 9px;border-radius:999px}
+.home-forest-card .forest{height:clamp(270px,80vw,360px);max-height:390px;border-radius:19px;border:1px solid #29332d;background:#090a0c;box-shadow:inset 0 0 65px #0005}
+.home-forest-card .scene-label{background:linear-gradient(90deg,#030406d9,#03040633);border:1px solid #ffffff0b}
+.home-forest-card .scene-controls{background:#101014c9;border-color:#303038;color:#b9c8b4}
+.home-forest-footer{display:flex;justify-content:space-between;align-items:center;padding:11px 3px 1px;font-size:10px;color:#8e9a8e}
+.text-action{background:none;border:0;padding:4px 0;color:#b7db91;font-size:10px;font-weight:650}
+.home-today{margin:0;padding:15px;border-radius:22px;background:linear-gradient(145deg,#101014,#08080a);border-color:#24242b}
+.home-today .section-head{align-items:center}
+.home-stats{gap:7px;margin:13px 0 16px}
+.home-stats>div{background:#09090c;border:1px solid #25252b;border-radius:14px;padding:12px 6px}
+.home-stats strong{font-family:Georgia,serif;font-weight:400;font-size:24px;color:#c3d6a9}
+.home-stats small{font-size:9px;color:#81858f}
+.home-task-heading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px;color:#d8d9dd;font-size:12px;font-weight:650}
+.home-today .task{border-color:#202027}
+.home-view-tasks{width:100%;margin-top:8px;background:#121217;border-color:#303038}
+.home-focus-card{margin:0;border-radius:22px;padding:16px;background:radial-gradient(ellipse at 95% 0%,#1a2118 0,#101014 50%,#08080a 100%);border-color:#292a30}
+.home-focus-intro{display:flex;justify-content:space-between;align-items:center}
+.home-focus-intro h2{font-family:Georgia,serif;font-size:20px;font-weight:400;margin:0}
+.home-focus-intro p:not(.eyebrow){color:#898b95;font-size:11px;margin:5px 0 0}
+.focus-sprout{width:44px;height:44px;border-radius:15px;background:#151a13;border:1px solid #30372a;color:#b7db91;display:grid;place-items:center;font-size:19px}
+#view-home .timer{font-family:Georgia,serif;font-size:clamp(57px,18vw,76px);font-weight:400;color:#e9e9ed;letter-spacing:.04em;padding:21px 0 16px}
+#view-home .timer-controls button{border-radius:999px}
+#view-home .timer-controls .primary{background:#dce7cd;color:#11140f}
+#view-home .timer-controls .quiet{background:#121217;border-color:#303038!important}
+.home-open-focus{display:block;margin:11px auto 0}
+.home-projects{margin:0;border-radius:22px;background:linear-gradient(145deg,#101014,#08080a);border-color:#24242b}
+.home-projects .section-head{margin-bottom:12px}
+.home-projects .project-card{background:#09090c;border-color:#24242b}
+.home-new-project{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:12px;border:1px dashed #34343b;background:#09090c;border-radius:13px;color:#a6a8b1;font-size:11px;margin-top:10px}
+.home-new-project span{font-size:18px;color:#b7db91}
+#view-home .empty{color:#85858e}
