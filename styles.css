@@ -73,3 +73,12 @@ footer span{color:var(--green)}
 .nav-item.active{color:var(--green)}
 @media(min-width:481px){body{background:#07110c}.app-shell{border-inline:1px solid #14291d;background:radial-gradient(ellipse at 50% -18%,#294735 0,#0b1712 52%);}}
 @media(max-width:350px){.app-shell{padding-inline:12px}.focus-card,.tasks-card,.shop-card{padding:13px}.shop-grid{gap:5px}.shop-item{padding:6px}.shop-buy{font-size:8px}.mode{font-size:9px;padding:6px}}
+
+/* STREAK 3D forest canvas */
+.forest{height:clamp(280px,78vw,370px);max-height:390px;background:#b9d7c1;position:relative;touch-action:none;cursor:grab;}
+.forest:active{cursor:grabbing}
+#forest3d{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;}
+.scene-label{z-index:2;bottom:11px;left:12px;right:12px;pointer-events:none;background:linear-gradient(90deg,#142b21aa,transparent);padding:7px 9px;border-radius:9px;}
+.scene-controls{position:absolute;z-index:2;top:12px;right:12px;font-size:8px;font-weight:900;letter-spacing:.12em;color:#f5f5dc;background:#1731268a;border:1px solid #ffffff33;padding:7px 9px;border-radius:999px;pointer-events:none;}
+.forest-caption{margin-top:9px}
+@media(max-width:380px){.scene-controls{font-size:7px;padding:6px 7px}}
