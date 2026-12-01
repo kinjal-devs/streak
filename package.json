@@ -1,8 +1,8 @@
 {
-  "name": "streak-forest",
-  "version": "0.1.0",
+  "name": "streak-cosmos",
+  "version": "0.2.0",
   "private": true,
-  "description": "Grow a forest through focus and daily progress.",
+  "description": "Build your universe through completed tasks.",
   "scripts": {
     "build": "node scripts/copy-web.js",
     "android:sync": "npm run build && npx cap sync android",
