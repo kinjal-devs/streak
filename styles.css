@@ -37,3 +37,5 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 @keyframes twinkle{50%{opacity:.3;transform:scale(.75)}}@keyframes planetFloat{50%{transform:translateY(-6px)}}@keyframes dustPulse{50%{transform:scale(1.2);opacity:.7}}
 @media(min-width:501px){body{background:#03040b}.app{border-inline:1px solid #151a31;background:radial-gradient(ellipse at 50% -12%,#202653 0,#0b0e20 35%,#060712 75%);}}
 @media(max-width:360px){.planet-art-wrap{height:190px}.planet-grid{gap:6px}.planet-choice{padding:7px;gap:7px}.planet-mini{width:36px;height:36px}.welcome h1{font-size:26px}}
+
+.planet-art.stage-bigbang{width:54px;height:54px;background:radial-gradient(circle,#fff5c9 0%,#ffc578 35%,#ff7eac 65%,#8d72ff 100%);box-shadow:0 0 28px #ffbd9988,0 0 65px #b59aff66;animation:dustPulse 1.8s infinite}.planet-art.stage-bigbang:before{inset:-25%;background:radial-gradient(circle,transparent 25%,#ffb7dc44 45%,transparent 70%)}.planet-art.stage-bigbang:after{opacity:0}
