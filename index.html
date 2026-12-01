@@ -1,62 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10251c">
-  <title>Streak — grow your forest</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="app-shell" id="home">
-    <header class="topbar">
-      <a class="brand" href="#home"><span class="brand-mark">✦</span> STREAK</a>
-      <div class="wallet"><span aria-hidden="true">🌰</span><strong id="coins">0</strong><small>acorns</small></div>
-    </header>
-
-    <section class="welcome">
-      <p class="eyebrow">YOUR QUIET CORNER</p>
-      <h1>Grow at your<br>own pace.</h1>
-      <p class="sub">One focused moment at a time.</p>
-    </section>
-
-    <section class="forest-wrap" aria-label="Your interactive 3D forest">
-      <div class="forest" id="forest">
-        <canvas id="forest3d" aria-label="Interactive 3D forest. Swipe to move around."></canvas>
-        <div class="scene-label"><span id="forestLevel">GROVE · LEVEL 1</span><span id="forestCount">1 tree planted</span></div>
-        <div class="scene-controls">↔ SWIPE TO MOVE</div>
-      </div>
-      <div class="forest-caption"><span>🌿 Your little grove</span><span>Keep growing</span></div>
-    </section>
-
-    <section class="focus-card" id="focus">
-      <div class="focus-top"><div><p class="eyebrow">FOCUS SESSION</p><h2>Time to grow</h2></div><div class="mode">🌱 Deep focus</div></div>
-      <div class="timer" id="timer">25:00</div>
-      <div class="timer-controls"><button id="startBtn" class="primary">Start focus</button><button id="resetBtn" class="quiet">Reset</button></div>
-      <p class="focus-note">Complete a session to earn <b>+10 acorns</b> and plant a tree.</p>
-    </section>
-
-    <section class="tasks-card" id="tasks">
-      <div class="section-head"><div><p class="eyebrow">TODAY'S STEPS</p><h2>Small wins</h2></div><span id="taskProgress" class="progress-chip">0 completed</span></div>
-      <form id="taskForm" class="add-task"><input id="taskInput" placeholder="What is one small step?" maxlength="100" autocomplete="off"><button type="submit" aria-label="Add task">+</button></form>
-      <ul id="taskList" class="task-list"></ul>
-    </section>
-
-    <section class="shop-card" id="shop">
-      <div class="section-head"><div><p class="eyebrow">FOREST MARKET</p><h2>New plants</h2></div><span class="progress-chip">Use acorns</span></div>
-      <div class="shop-grid" id="shopGrid"></div>
-    </section>
-
-    <footer>Made for slow growth & steady progress <span>✧</span></footer>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <a class="nav-item active" href="#home"><span>⌂</span><small>Home</small></a>
-    <a class="nav-item" href="#focus"><span>◷</span><small>Focus</small></a>
-    <a class="nav-item" href="#tasks"><span>✓</span><small>Tasks</small></a>
-    <a class="nav-item" href="#shop"><span>♧</span><small>Forest</small></a>
-  </nav>
-  <script src="app.js"></script>
-  <script type="module" src="forest3d.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10251c"><title>STREAK — grow your forest & your plans</title><link rel="stylesheet" href="styles.css"></head><body><main class="app-shell"><header class="topbar"><a class="brand" href="#" data-view="home">✦ STREAK</a><div class="wallet">🌰 <strong id="coins">0</strong><small>acorns</small></div></header>
+<section class="view shown" id="view-home"><section class="welcome"><p class="eyebrow">YOUR QUIET CORNER</p><h1>Grow at your<br>own pace.</h1><p class="sub">Focus on what matters. Watch it grow.</p></section><section class="forest-wrap"><div class="forest" id="forest"><canvas id="forest3d" aria-label="Interactive 3D forest. Swipe to move around."></canvas><div class="scene-label"><span id="forestLevel">GROVE · LEVEL 1</span><span id="forestCount">1 tree grown</span></div><div class="scene-controls">SWIPE TO MOVE</div></div><div class="forest-caption"><span>🌿 Your grove</span><span>Keep growing</span></div></section><section class="dashboard-card"><div class="section-head"><div><p class="eyebrow">TODAY</p><h2>Overview</h2></div><span id="taskProgress" class="progress-chip">0 completed</span></div><div class="stats-mini"><div><strong id="statsTasks">0</strong><small>Tasks done</small></div><div><strong id="statsFocus">0m</strong><small>Focus time</small></div><div><strong id="statsSessions">0</strong><small>Sessions</small></div></div><div id="todayList"></div><button class="outline-button" data-view="tasks">View tasks</button></section><section class="focus-card"><div class="focus-top"><div><p class="eyebrow">FOCUS SESSION</p><h2>Time to grow</h2></div><div class="mode">🌱 Deep focus</div></div><div class="timer" id="timer">25:00</div><div class="timer-controls"><button id="startBtn" class="primary">Start focus</button><button id="resetBtn" class="quiet">Reset</button></div><p class="focus-note">Complete a session to earn <b>+10 acorns</b> and grow a tree.</p></section><section class="dashboard-card"><div class="section-head"><h2>Projects</h2><button class="outline-button" data-view="projects">Manage</button></div><div id="homeProjects"></div></section></section>
+<section class="view" id="view-projects"><header class="page-head"><p class="eyebrow">ORGANIZE YOUR BIG IDEAS</p><h1>Projects</h1><p class="sub">Break big plans into small steps.</p></header><section class="dashboard-card"><h2>New project</h2><form id="projectForm" class="form-grid"><input id="projectName" placeholder="Project name" required maxlength="80"><textarea id="projectDesc" placeholder="Description"></textarea><label>Deadline<input id="projectDeadline" type="date"></label><label>Colour<input id="projectColor" type="color" value="#b7db91"></label><button class="primary">Create project</button></form></section><div id="projectsList"></div></section>
+<section class="view" id="view-tasks"><header class="page-head"><p class="eyebrow">ONE STEP AT A TIME</p><h1>Tasks</h1></header><section class="dashboard-card"><form id="taskForm" class="form-grid"><input id="taskInput" placeholder="Add a task..." maxlength="120" required><select id="projectSelect"><option value="">No project</option></select><label>Due date<input id="taskDate" type="date"></label><label>Priority<select id="taskPriority"><option>normal</option><option>high</option><option>low</option></select></label><button class="primary">Add task</button></form></section><div id="taskList"></div></section>
+<section class="view" id="view-calendar"><header class="page-head"><p class="eyebrow">PLAN YOUR TIME</p><h1>Schedule</h1><p class="sub">Tasks with deadlines, in date order.</p></header><section class="dashboard-card" id="calendarList"></section></section>
+<section class="view" id="view-focus"><header class="page-head"><p class="eyebrow">MAKE SPACE TO CONCENTRATE</p><h1>Focus</h1></header><section class="focus-card"><div class="timer" id="timer">25:00</div><div class="timer-controls"><button id="startBtn" class="primary">Start focus</button><button id="resetBtn" class="quiet">Reset</button></div><p class="focus-note">25 minutes · +10 acorns · tree growth</p></section><section class="dashboard-card"><h2>Focus statistics</h2><div class="stats-mini"><div><strong id="statsFocus">0m</strong><small>Total focus</small></div><div><strong id="statsSessions">0</strong><small>Sessions</small></div></div></section></section>
+<section class="view" id="view-goals"><header class="page-head"><p class="eyebrow">CONSISTENCY OVER PERFECTION</p><h1>Goals & habits</h1></header><section class="dashboard-card"><h2>Goals</h2><form id="goalForm" class="add-task"><input id="goalInput" placeholder="A goal to work toward"><button>+</button></form><div id="goalList"></div></section><section class="dashboard-card"><h2>Daily habits</h2><form id="habitForm" class="add-task"><input id="habitInput" placeholder="Habit to practice"><button>+</button></form><div id="habitList"></div></section></section>
+<section class="view" id="view-forest"><header class="page-head"><p class="eyebrow">GROW YOUR OWN WORLD</p><h1>Forest market</h1><p class="sub">Spend earned acorns on new trees.</p></header><section class="dashboard-card"><div class="section-head"><h2>Tree collection</h2><span class="progress-chip"><span id="coins">0</span> acorns</span></div><div class="shop-grid" id="shopGrid"></div></section><section class="dashboard-card"><h2>Your progress</h2><div class="stats-mini"><div><strong id="statsTasks">0</strong><small>Tasks finished</small></div><div><strong id="statsProjects">0/0</strong><small>Projects complete</small></div><div><strong id="statsFocus">0m</strong><small>Focus time</small></div></div></section></section><footer>Small steps. Real progress. A growing forest ✧</footer></main>
+<nav class="bottom-nav"><a class="nav-item active" href="#home" data-view="home"><span>⌂</span><small>Home</small></a><a class="nav-item" href="#projects" data-view="projects"><span>▦</span><small>Projects</small></a><a class="nav-item" href="#tasks" data-view="tasks"><span>✓</span><small>Tasks</small></a><a class="nav-item" href="#calendar" data-view="calendar"><span>▣</span><small>Schedule</small></a><a class="nav-item" href="#focus" data-view="focus"><span>◷</span><small>Focus</small></a><a class="nav-item" href="#goals" data-view="goals"><span>✧</span><small>Goals</small></a><a class="nav-item" href="#forest" data-view="forest"><span>♧</span><small>Forest</small></a></nav><script src="app.js"></script><script type="module" src="forest3d.js"></script></body></html>
