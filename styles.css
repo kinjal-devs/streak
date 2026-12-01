@@ -118,3 +118,25 @@ body{background:#030406!important;color:var(--text)}
 .focus-timer{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(64px,20vw,94px);letter-spacing:.025em;color:#e8e8e9;padding:10px 0 18px;text-shadow:0 0 20px #dfe3e611}
 .focus-actions{display:flex;gap:10px;align-items:center;padding:0 12px}.focus-actions #startBtn{height:64px;border-radius:999px;background:#f1f1f3;color:#101116;font-family:Georgia,serif;font-weight:400;font-size:21px;letter-spacing:.01em;box-shadow:0 5px 24px #ffffff0a}.focus-actions #resetBtn{height:48px;width:76px;border-radius:999px;background:#141419;color:#c4c4cb;border-color:#303038!important}.focus-note{color:#777984}.focus-note b{color:#c8d8b2}.focus-stats{margin-top:12px}
 @media(max-height:720px){.focus-island{width:min(70vw,290px);height:min(70vw,290px)}.focus-timer{font-size:clamp(54px,17vw,76px)}}
+
+/* Focus tree library */
+.focus-tree-library{padding:2px 6px 6px;margin-top:4px}
+.library-heading{display:flex;justify-content:space-between;align-items:center;color:#b9c0c7;font-size:9px;letter-spacing:.16em}
+.library-heading small{letter-spacing:0;font-size:10px;color:#777f8b}
+.tree-library{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.tree-library::-webkit-scrollbar{display:none}
+.tree-library-item{flex:0 0 94px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px 8px;border-radius:14px;background:#09090c;border:1px solid #292a31;color:#e5e5ea}
+.tree-library-item.selected{border-color:#b7db91;background:#121710;box-shadow:0 0 14px #b7db9120}
+.tree-library-item>span{font-size:24px;line-height:1.2}
+.tree-library-item small{font-size:10px;white-space:nowrap}
+.tree-library-item em{font-style:normal;color:#98a18f;font-size:9px}
+.tree-library-item:disabled{opacity:.45}
+.focus-island[data-tree="blossom"] .focus-tree b{border-bottom-color:#587c59}
+.focus-island[data-tree="blossom"] .focus-tree em{border-bottom-color:#f0c9d7}
+.focus-island[data-tree="blossom"] .focus-tree em:after{content:"✿";position:absolute;font-size:20px;color:#f5dce6;top:-27px;left:-8px;text-shadow:0 0 8px #f5dce655}
+.focus-island[data-tree="blossom"] .focus-flower{color:#f5cbd9}
+.focus-island[data-tree="oak"] .focus-tree b{border-left-width:45px;border-right-width:45px;border-bottom-width:44px;border-bottom-color:#557442;border-radius:6px}
+.focus-island[data-tree="oak"] .focus-tree em{border-left-width:39px;border-right-width:39px;border-bottom-width:43px;border-bottom-color:#7d9c5c}
+.focus-island[data-tree="oak"] .focus-tree i{height:65px;width:10px;background:linear-gradient(90deg,#4d3b2c,#94745a,#4b3929)}
+.focus-island[data-tree="pine"] .focus-tree b{border-bottom-color:#304d38}
+.focus-island[data-tree="pine"] .focus-tree em{border-bottom-color:#65866b}
