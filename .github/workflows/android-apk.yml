@@ -1,10 +1,8 @@
-name: Build Streak Android APK
-
+name: Build STREAK Android APK
 on:
   push:
-    branches: [main]
+    branches: [main, cosmic-universe]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,8 +15,9 @@ jobs:
         run: npm install
       - name: Build web assets
         run: npm run build
-      - name: Add Android platform
-        run: npx cap add android
+      - name: Add Android platform if missing
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
       - name: Sync Capacitor
         run: npx cap sync android
       - uses: actions/setup-java@v4
@@ -29,6 +28,6 @@ jobs:
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Streak-debug-apk
+          name: STREAK-cosmic-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
