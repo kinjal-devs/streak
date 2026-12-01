@@ -44,3 +44,14 @@ $('guideClose').onclick=()=> $('guideDialog').close();
 $('backupBtn').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='streak-universe-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);$('menuPopover').classList.remove('open')};
 $('restoreBtn').onclick=()=>{$('restoreFile').click();$('menuPopover').classList.remove('open')};
 $('restoreFile').onchange=e=>{let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let imported=JSON.parse(reader.result);if(!imported||!Array.isArray(imported.tasks)||!imported.planets)throw Error('Invalid backup');if(confirm('Restore this backup? It will replace the current universe data.')){state={...defaults,...imported};save();render();alert('Universe restored! ✨')}}catch(err){alert('That file does not look like a STREAK backup.')}e.target.value=''};reader.readAsText(file)};
+
+/* Touch/mouse-controlled galaxy: drag rotates, pinch zooms, gentle idle spin */
+(()=>{const box=$('galaxyTouch'),scene=$('galaxyScene');if(!box||!scene)return;let rot=0,tilt=0,zoom=1,vel=0,drag=false,lastX=0,lastY=0,lastT=0,pinch=0,raf=0;
+function apply(){scene.style.transform='perspective(850px) rotateX('+tilt+'deg) rotateZ('+rot+'deg) scale('+zoom+')'}
+function animate(){if(!drag){rot+=vel;vel*=.965;if(Math.abs(vel)<.01)vel=0;rot+=.035;apply()}raf=requestAnimationFrame(animate)}
+function down(e){if(e.pointerType==='mouse'&&e.button!==0)return;drag=true;lastX=e.clientX;lastY=e.clientY;lastT=performance.now();vel=0;box.setPointerCapture?.(e.pointerId)}
+function move(e){if(!drag)return;let dx=e.clientX-lastX,dy=e.clientY-lastY,now=performance.now(),dt=Math.max(10,now-lastT);rot+=dx*.42;tilt=Math.max(-24,Math.min(24,tilt+dy*.18));vel=dx*.42/(dt/16);lastX=e.clientX;lastY=e.clientY;lastT=now;apply()}
+function up(){drag=false}
+box.addEventListener('pointerdown',down);box.addEventListener('pointermove',move);box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);box.addEventListener('lostpointercapture',up);
+box.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.65,zoom-e.deltaY*.001));apply()},{passive:false});
+let t0=0;box.addEventListener('touchstart',e=>{if(e.touches.length===2)t0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)},{passive:true});box.addEventListener('touchmove',e=>{if(e.touches.length===2&&t0){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoom=Math.max(.72,Math.min(1.65,zoom*d/t0));t0=d;apply()}},{passive:true});box.addEventListener('touchend',()=>t0=0);apply();animate();})();
