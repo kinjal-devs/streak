@@ -208,3 +208,6 @@ body{background:#030406!important;color:var(--text)}
 .forest-controls{display:flex;gap:9px}.forest-controls #startBtn{height:64px;border-radius:999px;background:#e9eeee!important;color:#0b1111!important;font-family:Georgia,serif;font-size:22px;font-weight:400;letter-spacing:.02em;box-shadow:0 4px 25px #ffffff08}.forest-controls #resetBtn{display:none}.forest-home .focus-note{margin:8px 0 0;color:#77837e;font-size:10px}
 @keyframes aura-pulse{50%{transform:scale(1.025);opacity:.8}}
 @media(max-height:760px){.floating-island-scene{width:min(68vw,300px);height:min(68vw,300px)}.forest-home{min-height:calc(100dvh - 125px)}.session-meta{padding-top:9px}.home-tree-library{padding-bottom:0}}
+
+.app-shell:has(#view-home.shown)>.topbar{display:none}
+.forest-home-top{position:relative}.home-menu-panel{display:none;position:absolute;z-index:15;top:42px;left:7px;padding:7px;min-width:140px;border:1px solid #303139;border-radius:14px;background:#101014;box-shadow:0 14px 32px #0008}.home-menu-panel.open{display:grid;gap:3px}.home-menu-panel button{border:0;border-radius:9px;background:transparent;color:#e5e6e9;text-align:left;padding:10px;font-size:12px}.home-menu-panel button:active{background:#24242b}
