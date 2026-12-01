@@ -227,3 +227,13 @@ body{background:#030406!important;color:var(--text)}
 .home-menu-panel{min-width:190px;max-height:70vh;overflow:auto;padding:8px;background:#101216;border:1px solid #30343a;border-radius:16px;box-shadow:0 16px 40px #000a}
 .home-menu-panel button{padding:12px 13px;font-size:13px;color:#e8ece9}
 .home-menu-panel button+button{border-top:1px solid #202329}
+
+/* Shared hamburger menu on every app section */
+.global-menu{display:none;border:1px solid #292d31;background:#0b0d10;color:#e6e8e8;border-radius:12px;width:40px;height:40px;font-size:22px;align-items:center;justify-content:center}
+.app-shell:has(#view-home.shown)>.topbar{display:none}
+.app-shell:has(#view-home.shown) #globalMenu{display:none}
+.app-shell:has(#view-home.shown) .topbar{display:none}
+.app-shell:has(#view-home.shown) .forest-home-top #homeMenu{display:grid}
+.app-shell:not(:has(#view-home.shown))>.topbar{display:flex}
+.app-shell:not(:has(#view-home.shown)) #globalMenu{display:flex}
+#homeMenuPanel{position:fixed;top:70px;left:14px;right:auto;z-index:1000;max-height:70vh;overflow:auto;min-width:190px}
