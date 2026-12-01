@@ -20,13 +20,11 @@
       <p class="sub">One focused moment at a time.</p>
     </section>
 
-    <section class="forest-wrap" aria-label="Your forest">
+    <section class="forest-wrap" aria-label="Your interactive 3D forest">
       <div class="forest" id="forest">
-        <div class="sky-glow"></div><div class="mountain m1"></div><div class="mountain m2"></div>
-        <div class="hill hill-back"></div><div class="hill hill-front"></div><div class="forest-floor"></div><div class="trail"></div>
-        <div class="tree tree-left"><i></i></div><div class="tree tree-right"><i></i></div><div class="tree tree-center" id="mainTree"><i></i></div>
-        <div class="firefly f1"></div><div class="firefly f2"></div><div class="firefly f3"></div>
+        <canvas id="forest3d" aria-label="Interactive 3D forest. Drag to look around."></canvas>
         <div class="scene-label"><span id="forestLevel">GROVE · LEVEL 1</span><span id="forestCount">1 tree planted</span></div>
+        <div class="scene-controls">↔ DRAG TO EXPLORE</div>
       </div>
       <div class="forest-caption"><span>🌿 Your little grove</span><span>Keep growing</span></div>
     </section>
@@ -59,5 +57,6 @@
     <a class="nav-item" href="#shop"><span>♧</span><small>Forest</small></a>
   </nav>
   <script src="app.js"></script>
+  <script type="module" src="forest3d.js"></script>
 </body>
 </html>
