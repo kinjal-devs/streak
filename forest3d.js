@@ -1,80 +1,29 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-const canvas=document.getElementById('forest3d');
-const host=document.getElementById('forest');
-if(!canvas||!host) throw new Error('Forest canvas missing');
-
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-renderer.setSize(host.clientWidth,host.clientHeight,false);
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.1;
-
-const scene=new THREE.Scene();
-scene.background=new THREE.Color('#b8d7c3');
-scene.fog=new THREE.FogExp2('#c0d8c5',0.027);
-const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,0.1,90);
-let angle=0.15,zoom=10.8;
-const target=new THREE.Vector3(0,1.6,0);
-function updateCamera(){camera.position.set(Math.sin(angle)*zoom,4.5,Math.cos(angle)*zoom);camera.lookAt(target);}
-updateCamera();
-
-scene.add(new THREE.HemisphereLight('#d8f1ff','#466342',2.0));
-const sun=new THREE.DirectionalLight('#fff1d0',3.0);
-sun.position.set(-5,10,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-14;sun.shadow.camera.right=14;sun.shadow.camera.top=14;sun.shadow.camera.bottom=-14;scene.add(sun);
-
-const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
-const groundMat=mat('#6c9959');
-const ground=new THREE.Mesh(new THREE.CircleGeometry(18,64),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-0.15;ground.receiveShadow=true;scene.add(ground);
-const island=new THREE.Mesh(new THREE.CylinderGeometry(12,13,1.1,48),mat('#70583b'));island.position.y=-.65;island.receiveShadow=true;scene.add(island);
-const pathMat=mat('#c2a67b');
-const path=new THREE.Mesh(new THREE.PlaneGeometry(3.4,21),pathMat);path.rotation.x=-Math.PI/2;path.position.set(0,.015,7);path.rotation.z=.15;scene.add(path);
-const pathEdge=new THREE.Mesh(new THREE.PlaneGeometry(4.3,22),mat('#947c5a'));pathEdge.rotation.x=-Math.PI/2;pathEdge.rotation.z=.15;pathEdge.position.set(0,-.01,7);scene.add(pathEdge);
-
-// Rolling green mounds
-for(let i=0;i<9;i++){const mound=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),mat(['#789e61','#8eaf70','#658c54'][i%3]));mound.scale.set(2.8+Math.random()*2,0.5+Math.random()*.5,2.4+Math.random()*2);mound.position.set((Math.random()-.5)*19,-.08,(Math.random()-.5)*18);mound.receiveShadow=true;scene.add(mound);}
-
-// Procedural tree mesh groups: trunks, layered canopy lobes
-const treeGroup=new THREE.Group();scene.add(treeGroup);
-function makeTree(type='pine',scale=1){
- const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,1.9,7),mat('#765039'));trunk.position.y=.95;trunk.castShadow=true;g.add(trunk);
- if(type==='pine'){
-   for(let j=0;j<4;j++){const cone=new THREE.Mesh(new THREE.ConeGeometry(1.05-j*.17,1.45,8),mat(['#2e6642','#3b7c4a','#4a8953'][j%3]));cone.position.y=1.65+j*.64;cone.castShadow=true;g.add(cone);}
- }else{
-   const palette=['#477c48','#568b4e','#689a58','#3e7144'];
-   for(let j=0;j<6;j++){const blob=new THREE.Mesh(new THREE.IcosahedronGeometry(.85+Math.random()*.24,1),mat(palette[j%palette.length]));blob.position.set((Math.random()-.5)*1.25,2.4+Math.random()*1.25,(Math.random()-.5)*1.1);blob.castShadow=true;blob.receiveShadow=true;g.add(blob);}
- }
- g.scale.setScalar(scale);return g;
-}
-const placements=[];
-function plant(type,x,z,size){const tree=makeTree(type,size);tree.position.set(x,0,z);tree.rotation.y=Math.random()*6.28;treeGroup.add(tree);placements.push(tree);}
-for(let i=0;i<36;i++){const a=Math.random()*Math.PI*2,r=7+Math.random()*8;plant(i%3===0?'oak':'pine',Math.cos(a)*r,Math.sin(a)*r,.75+Math.random()*.65);}
-plant('oak',-4.8,1,1.45);plant('pine',4.7,1.7,1.35);plant('oak',-3.4,-4.2,1.15);plant('pine',3.1,-5,1.1);
-const hero=makeTree('oak',1.15);hero.position.set(0,-.02,-1.7);hero.userData.baseScale=hero.scale.x;scene.add(hero);
-
-const rockMat=mat('#9c9d8b');
-for(let i=0;i<25;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.22+Math.random()*.4,0),rockMat);rock.position.set((Math.random()-.5)*18,.12,(Math.random()-.5)*17);rock.rotation.set(Math.random(),Math.random(),Math.random());rock.scale.y=.55;rock.castShadow=true;scene.add(rock);}
-const flowers=new THREE.Group();scene.add(flowers);
-for(let i=0;i<70;i++){const flower=new THREE.Mesh(new THREE.SphereGeometry(.055,5,4),mat(['#f2d89b','#f2d9e4','#fff4d0'][i%3]));flower.position.set((Math.random()-.5)*17,.16,(Math.random()-.5)*17);flowers.add(flower);}
-
-let ownedCount=0;
-function addRewardTree(index){const a=index*2.399;const r=2.2+((index*1.73)%4.4);const t=makeTree(index%3?'pine':'oak',.55+((index%4)*.12));t.position.set(Math.cos(a)*r,0,Math.sin(a)*r+1);t.userData.reward=true;treeGroup.add(t);t.scale.setScalar(.08);t.userData.targetScale=.55+((index%4)*.12);t.userData.start=performance.now();ownedCount++;animateGrowth(t);}
-function animateGrowth(t){const from=performance.now();function grow(now){const p=Math.min(1,(now-from)/900);const s=t.userData.targetScale*(p*p*(3-2*p));t.scale.setScalar(s);if(p<1)requestAnimationFrame(grow);}requestAnimationFrame(grow);}
-window.StreakForest3D={syncTrees(trees){const targetCount=Math.max(0,(trees||[]).length);while(ownedCount<targetCount)addRewardTree(ownedCount);},grow(){addRewardTree(ownedCount);},setLevel(level){/* later biome unlock hook */}};
-
-let pointer=null,lastX=0;
-canvas.addEventListener('pointerdown',e=>{pointer=e.pointerId;lastX=e.clientX;canvas.setPointerCapture(pointer);});
-canvas.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;angle+=(e.clientX-lastX)*.008;lastX=e.clientX;updateCamera();});
-canvas.addEventListener('pointerup',e=>{if(pointer===e.pointerId)pointer=null;});
-canvas.addEventListener('pointercancel',()=>pointer=null);
-canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=THREE.MathUtils.clamp(zoom+e.deltaY*.006,7,15);updateCamera();},{passive:false});
-let last=0;
-function render(t){requestAnimationFrame(render);const dt=Math.min(.04,(t-last)/1000||0);last=t;hero.rotation.y+=dt*.12;renderer.render(scene,camera);}
-requestAnimationFrame(render);
-// Rehydrate previously purchased/planted trees after the 3D scene finishes loading.
+const canvas=document.getElementById('forest3d'),host=document.getElementById('forest');if(!canvas||!host)throw new Error('Forest canvas missing');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(host.clientWidth,host.clientHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#b7d7c4');scene.fog=new THREE.FogExp2('#b7d7c4',.022);
+const camera=new THREE.PerspectiveCamera(38,host.clientWidth/host.clientHeight,.1,100);let angle=.18,zoom=14.2;const target=new THREE.Vector3(0,1.2,0);function updateCamera(){camera.position.set(Math.sin(angle)*zoom,5.4,Math.cos(angle)*zoom);camera.lookAt(target);}updateCamera();
+scene.add(new THREE.HemisphereLight('#e4f5ff','#496b43',2));const sun=new THREE.DirectionalLight('#fff4d9',3);sun.position.set(-7,13,8);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-16;sun.shadow.camera.right=16;sun.shadow.camera.top=16;sun.shadow.camera.bottom=-16;sun.shadow.bias=-.0003;scene.add(sun);const fill=new THREE.DirectionalLight('#b9e5c5',.65);fill.position.set(7,6,-8);scene.add(fill);
+const mat=(c,r=1)=>new THREE.MeshStandardMaterial({color:c,roughness:r}),bark=mat('#76513a'),barkLight=mat('#90684a'),leaf=['#28613e','#34744a','#468650','#5a9657','#72a866','#3a7c47'].map(mat),pine=['#164c37','#1c5b3c','#246a43','#2e7548'].map(mat),blossom=['#f1cbd7','#e8b4c9','#fff0e6','#f5dbe3'].map(mat),grassMat=['#4d7d48','#679657','#82a965','#386a42','#9ab875'].map(mat),rockMat=mat('#8e9786');
+function groundTex(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#759b5d';x.fillRect(0,0,512,512);for(let i=0;i<14000;i++){x.fillStyle=Math.random()>.5?'rgba(35,75,42,.12)':'rgba(218,225,159,.12)';x.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*2,1+Math.random()*2);}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const ground=new THREE.Mesh(new THREE.CircleGeometry(18,96),new THREE.MeshStandardMaterial({map:groundTex(),roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);const island=new THREE.Mesh(new THREE.CylinderGeometry(12.3,13.2,1.35,64),mat('#574737'));island.position.y=-.75;island.receiveShadow=true;scene.add(island);const rim=new THREE.Mesh(new THREE.CylinderGeometry(12.45,13.15,.18,64),mat('#8b7454'));rim.position.y=-.14;scene.add(rim);
+for(let i=0;i<9;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),grassMat[i%5]);m.scale.set(2.4+Math.random()*2.5,.22+Math.random()*.23,2.2+Math.random()*2.4);m.position.set((Math.random()-.5)*16,-.03,(Math.random()-.5)*15);m.receiveShadow=true;scene.add(m);}
+function ribbon(points,width,y,material){const v=[],ix=[];for(let i=0;i<points.length;i++){const p=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;v.push(p.x+nx*width/2,y,p.z+nz*width/2,p.x-nx*width/2,y,p.z-nz*width/2);if(i<points.length-1){const q=i*2;ix.push(q,q+1,q+2,q+1,q+3,q+2);}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const m=new THREE.Mesh(g,material);m.receiveShadow=true;scene.add(m);}
+const pts=[];for(let i=0;i<=32;i++){const t=i/32;pts.push({x:Math.sin(t*2.1)*1.4,z:8-t*17});}ribbon(pts,3.7,.012,mat('#927957'));ribbon(pts,2.9,.022,mat('#c5a77b'));
+const treeGroup=new THREE.Group();scene.add(treeGroup);const swayers=[];
+function branch(g,a,b,r1,r2,material){const d=b.clone().sub(a),m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),7),material);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;g.add(m);}
+function tree(type='oak',scale=1,seed=1){const g=new THREE.Group(),rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;},h=type==='pine'?4.8:3.8;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.27,h,9),bark);trunk.position.y=h/2;trunk.castShadow=true;g.add(trunk);for(let b=0;b<6;b++){const y=h*(.22+b*.1),dir=rng()*Math.PI*2,len=.65+rng()*.7;branch(g,new THREE.Vector3(0,y,0),new THREE.Vector3(Math.cos(dir)*len,y+.5+rng()*.4,Math.sin(dir)*len),.09,.04,barkLight);}
+if(type==='pine'){for(let j=0;j<6;j++){const cone=new THREE.Mesh(new THREE.ConeGeometry(1.3-j*.16,1.5,11,2),pine[j%4]);cone.position.y=1.25+j*.57;cone.rotation.y=rng()*6;cone.castShadow=true;cone.receiveShadow=true;g.add(cone);}}
+else{const r=type==='cherry'?1.55:1.65;for(let i=0;i<18;i++){const a=rng()*Math.PI*2,d=Math.sqrt(rng())*r,y=h*.7+rng()*2.4,s=.55+rng()*.5;const f=new THREE.Mesh(new THREE.IcosahedronGeometry(s,1),type==='cherry'?blossom[Math.floor(rng()*4)]:leaf[Math.floor(rng()*6)]);f.position.set(Math.cos(a)*d,y,Math.sin(a)*d);f.scale.set(1,.85+rng()*.35,1);f.castShadow=true;g.add(f);swayers.push({m:f,p:rng()*6.28,a:.015+rng()*.03});}if(type==='cherry')for(let i=0;i<24;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.1,6,5),blossom[Math.floor(rng()*4)]);f.position.set((rng()-.5)*2.8,h+rng()*2,(rng()-.5)*2.8);g.add(f);swayers.push({m:f,p:rng()*6.28,a:.03});}}
+g.scale.setScalar(scale);return g;}
+const rng=(()=>{let s=28731;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};})();let planted=0;
+function plant(type,x,z,size,seed){const t=tree(type,size,seed);t.position.set(x,0,z);t.rotation.y=(seed*.73)%6.28;treeGroup.add(t);planted++;}
+for(let i=0;i<40;i++){const a=rng()*Math.PI*2,r=8+rng()*3.7;plant(i%5===0?'cherry':i%3===0?'oak':'pine',Math.cos(a)*r,Math.sin(a)*r,.5+rng()*.35,i+13);}plant('oak',-5.5,1.6,.92,21);plant('pine',5.5,2.4,.95,42);plant('cherry',-4.1,-4.5,.85,31);plant('pine',4.2,-5.2,.85,50);const hero=tree('oak',.8,123);hero.position.set(1.3,-.02,-2.5);scene.add(hero);
+for(let i=0;i<42;i++){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.14+rng()*.32,0),rockMat);r.position.set((rng()-.5)*17,.12,(rng()-.5)*17);r.rotation.set(rng(),rng(),rng());r.scale.y=.55;r.castShadow=true;scene.add(r);}
+const grass=new THREE.InstancedMesh(new THREE.ConeGeometry(.07,.42,4),grassMat[2],700),dummy=new THREE.Object3D();for(let i=0;i<700;i++){const a=rng()*Math.PI*2,r=rng()*11.5;dummy.position.set(Math.cos(a)*r,.14,Math.sin(a)*r);dummy.rotation.set(0,rng()*6.28,rng()*.3);dummy.scale.setScalar(.6+rng());dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix);}scene.add(grass);
+let ownedCount=0;function addReward(i){const a=i*2.399,r=2.6+(i*1.73%3.9),t=tree(i%4===0?'cherry':i%3?'pine':'oak',.58+i%4*.12,i+900);t.position.set(Math.cos(a)*r,0,Math.sin(a)*r+1);treeGroup.add(t);t.scale.setScalar(.06);t.userData.goal=.58+i%4*.12;ownedCount++;grow(t);}function grow(t){const start=performance.now();function step(now){const p=Math.min(1,(now-start)/1100);t.scale.setScalar(t.userData.goal*p*p*(3-2*p));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+window.StreakForest3D={syncTrees(a){while(ownedCount<(a||[]).length)addReward(ownedCount);},grow(){addReward(ownedCount);},setLevel(){}};
+let pointer=null,lastX=0;canvas.addEventListener('pointerdown',e=>{pointer=e.pointerId;lastX=e.clientX;canvas.setPointerCapture(pointer);});canvas.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;angle+=(e.clientX-lastX)*.006;lastX=e.clientX;updateCamera();});canvas.addEventListener('pointerup',e=>{if(pointer===e.pointerId)pointer=null;});canvas.addEventListener('pointercancel',()=>pointer=null);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=THREE.MathUtils.clamp(zoom+e.deltaY*.006,10.5,18);updateCamera();},{passive:false});
+let last=0;function render(t){requestAnimationFrame(render);const time=t*.001,dt=Math.min(.04,(t-last)/1000||0);last=t;hero.rotation.y+=dt*.08;for(const s of swayers){s.m.rotation.z=Math.sin(time*1.1+s.p)*s.a;s.m.rotation.x=Math.cos(time*.8+s.p)*s.a*.6;}renderer.render(scene,camera);}requestAnimationFrame(render);
 try{const saved=JSON.parse(localStorage.getItem('streakForest.v1')||'{}');window.StreakForest3D.syncTrees(saved.ownedTrees||[]);}catch{}
-const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));});
-resize.observe(host);
+const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));});resize.observe(host);
