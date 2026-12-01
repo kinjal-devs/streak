@@ -237,3 +237,6 @@ body{background:#030406!important;color:var(--text)}
 .app-shell:not(:has(#view-home.shown))>.topbar{display:flex}
 .app-shell:not(:has(#view-home.shown)) #globalMenu{display:flex}
 #homeMenuPanel{position:fixed;top:70px;left:14px;right:auto;z-index:1000;max-height:70vh;overflow:auto;min-width:190px}
+
+/* GitHub-style activity calendar in Focus */
+.activity-card{overflow-x:auto}.activity-month-labels{display:grid;grid-template-columns:repeat(53,14px);gap:5px;min-width:max-content;height:18px;margin-bottom:5px;color:#93a397;font-size:10px}.activity-grid.annual{grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:5px;min-width:max-content}.activity-footnote{font-size:12px;color:#829187;margin:12px 0 0}.activity-day.level-0{background:#151c17}.activity-day.level-1{background:#24452b}.activity-day.level-2{background:#347640}.activity-day.level-3{background:#55a45c}.activity-day.level-4{background:#9be9a8}
