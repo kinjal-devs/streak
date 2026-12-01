@@ -73,3 +73,13 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 .galaxy-scene .map-planet.active{box-shadow:0 0 0 2px #c5b8ff,0 0 20px #c0aaff66}
 .galaxy-scene .map-planet.completed{box-shadow:0 0 12px #a5eed377}
 @media(max-width:400px){.universe-map{height:350px}}
+
+/* Tap a world to see its project story */
+#planetInfo .dialog-inner{width:min(340px,calc(100vw - 38px));text-align:center;position:relative}
+#planetInfo .info-planet-art{height:100px;display:grid;place-items:center;margin:6px auto 10px}
+#planetInfo .info-planet{width:74px;height:74px;box-shadow:0 0 32px color-mix(in srgb,var(--c1),transparent 55%),inset -10px -10px 20px var(--c3)}
+#planetInfo h2{margin:5px 0 10px;font-size:25px}
+#planetInfo .planet-description{font-size:14px;line-height:1.65;color:var(--muted,#b5b7d2);white-space:pre-wrap;overflow-wrap:anywhere;min-height:24px;margin:0 0 18px}
+#planetInfo .info-actions{display:flex;gap:10px;justify-content:center}
+#planetInfo .info-actions button{flex:1}
+#planetSettings textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:75px;padding:12px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid rgba(180,190,240,.18);color:inherit;font:inherit}
