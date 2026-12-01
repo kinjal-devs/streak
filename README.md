@@ -19,3 +19,6 @@ Open `index.html` directly, or run a local server from the project folder.
 `npm install`, `npm run build`, then `npx cap sync android`. Open Android Studio using `npx cap open android`.
 
 The app's web files are copied to `www` by `npm run build`.
+
+
+Android CI includes TypeScript for Capacitor's typed configuration.
