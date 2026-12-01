@@ -1,16 +1,21 @@
-# Streak 🌲
+# STREAK — Build your universe
 
-A forest-themed productivity tracker. Grow your forest by completing focus sessions and tasks, earn acorns, and unlock new trees and decorations.
+A cute cosmic task tracker. Completed tasks evolve planets, while trackers and an editable GitHub-style history calendar keep your progress organized.
 
-## Run locally
+## Features
+- Choose an active planet and evolve it by completing tasks assigned to it.
+- Edit each planet's task goal and display name.
+- Cute pastel 3D-inspired planet art and a solar-system map.
+- Custom trackers (Study, Coding, Reading, Fitness, Personal, or your own).
+- Editable activity history, including dates before installing the app.
+- Notes saved per active planet.
+- Achievements and streak count.
+- Local-first storage in the browser/device.
 
-Open `index.html` in your browser, or use VS Code Live Server.
+## Preview locally
+Open `index.html` directly, or run a local server from the project folder.
 
-## Current prototype
-- Focus timer
-- Tasks
-- Acorns currency
-- Growing forest scene
-- Local save in browser
+## Android
+`npm install`, `npm run build`, then `npx cap sync android`. Open Android Studio using `npx cap open android`.
 
-Built with vanilla HTML, CSS, and JavaScript.
+The app's web files are copied to `www` by `npm run build`.
