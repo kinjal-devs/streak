@@ -232,3 +232,26 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 .pluto-dot{background:radial-gradient(circle at 30% 24%,#f3e1dd,#bca2a9 58%,#75677f)!important}
 .saturn-dot:before{content:"";position:absolute;width:175%;height:44%;left:-38%;top:30%;border:2px solid #cdbb91aa;border-radius:50%;transform:rotate(-24deg);z-index:1}
 @media(max-width:360px){.achievement-card{gap:8px;padding:9px}.task-state{display:none}}
+
+/* Universe refinement: atmospheric planet surfaces and compact directional controls */
+#universe .simple-universe{touch-action:pan-y}
+#universe .solar-system-art{touch-action:pan-y}
+.universe-pad{position:absolute;z-index:5;left:10px;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.78}
+.universe-pad>div{display:flex;gap:3px}
+.universe-pad button{width:27px;height:27px;padding:0;display:grid;place-items:center;border:1px solid #8e9bc94a;border-radius:8px;background:#121a35b8;color:#dce4ff;font-size:14px;line-height:1;backdrop-filter:blur(5px)}
+.universe-pad button:active{background:#596a9c;transform:scale(.94)}
+.universe-caption{bottom:8px}
+.planet-art-dot{overflow:hidden;border:1px solid #ffffff40;box-shadow:inset -3px -4px 8px #0008,0 0 7px #ffffff12}
+.planet-art-dot:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 25% 20%,#ffffff72 0,transparent 35%),radial-gradient(ellipse at 65% 75%,#0005 0,transparent 45%),linear-gradient(130deg,#ffffff12,transparent 42%,#0004 100%);box-shadow:inset -3px -4px 7px #0007}
+.mercury-dot{width:9px;height:9px;background:radial-gradient(circle at 25% 25%,#ddd9d5,#a5a1a8 46%,#666676 75%,#414150)!important}
+.venus-dot{width:12px;height:12px;background:radial-gradient(circle at 28% 24%,#fff0c9,#e9bd7c 42%,#c88754 72%,#895a41)!important}
+.earth-dot{width:17px;height:17px;background:radial-gradient(ellipse at 35% 27%,#d4fbff 0,#65c9ff 20%,#2d83d6 50%,#1c4d92 78%,#10294e)!important}
+.mars-dot{width:12px;height:12px;background:radial-gradient(circle at 27% 23%,#ffd3b1,#df8768 42%,#ad5745 70%,#6d302e)!important}
+.jupiter-dot{width:23px;height:23px;background:repeating-linear-gradient(8deg,#f2d8b5 0 3px,#c78d69 3px 5px,#e6bd91 5px 8px,#a96f54 8px 10px,#edd2ac 10px 13px)!important}
+.saturn-dot{width:19px;height:19px;background:radial-gradient(circle at 28% 22%,#fff2cf,#d9ba85 42%,#b28c5b 72%,#82633f)!important}
+.saturn-dot:before{width:190%;height:58%;left:-45%;top:22%;border:3px solid #dfcca28c;border-radius:50%;transform:rotate(-27deg);box-shadow:0 0 0 1px #8e704655}
+.uranus-dot{width:14px;height:14px;background:radial-gradient(circle at 27% 22%,#e0ffff,#8ddce1 42%,#59a9ba 72%,#38748e)!important}
+.neptune-dot{width:14px;height:14px;background:radial-gradient(circle at 27% 22%,#cce4ff,#6d9ced 43%,#4567b5 72%,#273f7b)!important}
+.pluto-dot{width:10px;height:10px;background:radial-gradient(circle at 25% 25%,#f5e8dc,#bca7a8 45%,#7a6a79)!important}
+#universe .orbit-art{border-color:#aabaff23;box-shadow:0 0 3px #b3c1ff08}
+@media(max-width:400px){.universe-pad{left:8px;bottom:32px}.universe-pad button{width:25px;height:25px}.planet-label{font-size:8px}}
