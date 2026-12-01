@@ -74,5 +74,7 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=THREE.MathUtils.clam
 let last=0;
 function render(t){requestAnimationFrame(render);const dt=Math.min(.04,(t-last)/1000||0);last=t;hero.rotation.y+=dt*.12;renderer.render(scene,camera);}
 requestAnimationFrame(render);
+// Rehydrate previously purchased/planted trees after the 3D scene finishes loading.
+try{const saved=JSON.parse(localStorage.getItem('streakForest.v1')||'{}');window.StreakForest3D.syncTrees(saved.ownedTrees||[]);}catch{}
 const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));});
 resize.observe(host);
