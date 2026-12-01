@@ -59,3 +59,17 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 .menu-divider{height:1px;background:#303858;margin:5px 7px}
 .menu-caption{margin:5px 11px 2px;font-size:9px;letter-spacing:.14em;color:#8895bb;font-weight:800}
 .guide-item{padding:10px 0;border-bottom:1px solid #293150}.guide-item:last-child{border:0}.guide-item strong{font-size:12px}.guide-item p{font-size:11px;color:#a6b1d1;line-height:1.5;margin:5px 0 0}
+
+/* Interactive galaxy scene */
+.universe-map{height:390px;overflow:hidden;position:relative;touch-action:none;cursor:grab;border-radius:24px;isolation:isolate}
+.universe-map:active{cursor:grabbing}
+.galaxy-scene{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;transition:filter .3s}
+.galaxy-hint{position:absolute;z-index:5;top:12px;left:0;right:0;text-align:center;color:#c0c8e8;font-size:9px;letter-spacing:.14em;opacity:.78;pointer-events:none}
+.galaxy-scene .map-nebula,.galaxy-scene .map-stars{position:absolute;inset:0;pointer-events:none}
+.galaxy-scene .sun{z-index:2}
+.galaxy-scene .orbit-line{z-index:1}
+.galaxy-scene #mapPlanets{position:absolute;inset:0;z-index:3}
+.galaxy-scene .map-planet{touch-action:none;user-select:none;box-shadow:0 0 10px #c0c8ff25;transition:box-shadow .2s,scale .2s}
+.galaxy-scene .map-planet.active{box-shadow:0 0 0 2px #c5b8ff,0 0 20px #c0aaff66}
+.galaxy-scene .map-planet.completed{box-shadow:0 0 12px #a5eed377}
+@media(max-width:400px){.universe-map{height:350px}}
