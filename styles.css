@@ -83,3 +83,45 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 #planetInfo .info-actions{display:flex;gap:10px;justify-content:center}
 #planetInfo .info-actions button{flex:1}
 #planetSettings textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:75px;padding:12px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid rgba(180,190,240,.18);color:inherit;font:inherit}
+
+
+/* Immersive universe: remove boxed frame, let planets float in open space */
+.universe-map{
+  height:min(64vh,520px);min-height:390px;
+  margin:0 -8px 18px;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:hidden;isolation:isolate;
+}
+#universe .page-heading{margin-bottom:8px}
+.galaxy-scene{overflow:visible}
+.galaxy-scene .map-nebula{
+  inset:-18%;opacity:.8;
+  background:
+    radial-gradient(ellipse at 18% 32%,#6545b833,transparent 42%),
+    radial-gradient(ellipse at 84% 65%,#155c9c30,transparent 45%),
+    radial-gradient(ellipse at 50% 85%,#45276b22,transparent 38%);
+  filter:blur(22px)
+}
+.galaxy-scene .map-stars{opacity:.62}
+.galaxy-scene .orbit-line{border-color:#aabaff18}
+.galaxy-scene .sun{
+  width:66px;height:66px;background:radial-gradient(circle at 32% 28%,#fff9d8 0,#ffe28a 23%,#ffad46 58%,#ed7139 82%,#a6382a 100%);
+  box-shadow:0 0 18px #ffcf7166,0 0 44px #ff9c4650,0 0 90px #ff9b3024
+}
+.galaxy-scene .sun span{font-size:0}
+.galaxy-scene .map-planet{
+  border:0!important;box-shadow:inset -7px -8px 14px #0008,0 0 12px #ffffff16!important;
+  overflow:visible
+}
+.galaxy-scene .map-planet:after{
+  background:radial-gradient(circle at 23% 20%,#ffffff70,transparent 34%),radial-gradient(circle at 76% 83%,#0007,transparent 57%);
+  box-shadow:inset -5px -5px 12px #0006
+}
+.galaxy-scene .map-planet.active{outline:1px solid #d3c8ff;outline-offset:4px;box-shadow:0 0 25px #bbaaff66!important}
+.galaxy-scene .map-planet span{font-size:10px;color:#d8def7;text-shadow:0 2px 6px #000,0 0 10px #000;letter-spacing:.02em}
+.galaxy-hint{top:auto;bottom:8px;color:#a6b4d8;font-size:8px;opacity:.58}
+#universe .panel{background:transparent;border:0;box-shadow:none;padding:10px 0}
+#universe .planet-grid{gap:8px}
+@media(max-width:400px){.universe-map{height:390px;min-height:390px;margin-inline:-10px}}
