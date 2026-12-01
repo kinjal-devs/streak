@@ -52,3 +52,10 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 .legend{padding:3px 2px 2px}.legend i{width:12px;height:12px;border-radius:4px}
 .history-summary{margin-top:4px;padding:12px 4px 2px}.history-summary strong{font-size:26px;line-height:1.1}
 @media(max-width:360px){.month-labels{grid-template-columns:repeat(53,11px);gap:3px}.heatmap{grid-auto-columns:11px;grid-template-rows:repeat(7,11px);gap:3px}.heat-cell{width:11px;height:11px}}
+
+.menu-popover{min-width:225px;max-height:78vh;overflow:auto;padding:9px;background:linear-gradient(145deg,#151b38,#10152b);border-color:#343d63;box-shadow:0 20px 45px #0009}
+.menu-popover button{padding:12px 13px;font-size:12px;color:#e0e4ff;display:flex;gap:8px;align-items:center}
+.menu-popover button:hover{background:#252d51}
+.menu-divider{height:1px;background:#303858;margin:5px 7px}
+.menu-caption{margin:5px 11px 2px;font-size:9px;letter-spacing:.14em;color:#8895bb;font-weight:800}
+.guide-item{padding:10px 0;border-bottom:1px solid #293150}.guide-item:last-child{border:0}.guide-item strong{font-size:12px}.guide-item p{font-size:11px;color:#a6b1d1;line-height:1.5;margin:5px 0 0}
