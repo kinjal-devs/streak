@@ -184,7 +184,7 @@ body{background:#030406!important;color:var(--text)}
 #view-home .empty{color:#85858e}
 
 /* HOME — screenshot-inspired immersive focus screen */
-#view-home{display:block!important;gap:0;padding:0}
+#view-home{display:none!important;gap:0;padding:0}#view-home.shown{display:block!important}
 .home-legacy-sections{display:none!important}
 .forest-home{position:relative;min-height:calc(100dvh - 142px);margin:-8px -4px 0;padding:10px 10px 14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 47%,#101b19 0%,#08090b 48%,#030406 100%);border-radius:24px}
 .forest-home-top{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
