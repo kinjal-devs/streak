@@ -191,3 +191,44 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 #universe .planet-art-dot:hover,#universe .planet-art-dot:focus-visible{filter:brightness(1.35);scale:1.35;outline:2px solid #d9d5ff;outline-offset:3px}
 @keyframes planetOrbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#universe .orbit-art{animation:none}}
+
+/* Upgrade pack: clearer tasks, calendar insights, achievement progress, and planetary texture */
+.task-row{background:linear-gradient(115deg,#151d36aa,#10162a55);border:1px solid #273250;border-radius:13px;margin:7px 0;padding:9px;gap:7px}
+.task-row.done{border-color:#4c84766a;background:linear-gradient(110deg,#12332c66,#10162a55)}
+.task-check{width:19px!important;height:19px!important;flex:none}
+.task-row .task-text{font-size:12px;font-weight:800}
+.task-state{font-size:8px;letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:20px;background:#242b49;color:#aeb9db;white-space:nowrap}
+.task-row.done .task-state{background:#20493f;color:#a6f0d6}
+.task-edit,.task-remove{padding:5px 7px;flex:none}
+.task-empty{text-align:center;padding:18px 8px;border:1px dashed #37405f;border-radius:15px;background:#11182c}
+.task-empty span{color:#bcb1ff;font-size:22px}.task-empty p{margin:5px 0;font-size:12px;font-weight:800}.task-empty small{font-size:10px;color:var(--muted)}
+.history-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:4px 0 10px}
+.history-summary>div{border:1px solid #2b3753;background:linear-gradient(140deg,#14283a,#10162b);border-radius:13px;padding:9px}
+.history-summary strong{font-size:19px}
+.selected-day-count{text-align:center;border:1px solid #303a5b;border-radius:10px;background:#161d35;padding:8px;color:#cbd2f1;font-size:10px;margin:2px 0 10px}
+.heat-cell{transition:transform .12s,box-shadow .12s;border:0;padding:0}
+.heat-cell:active{transform:scale(1.2)}.heat-cell.selected{outline:2px solid #e1d9ff;box-shadow:0 0 9px #b8a5ff55}
+.achievement-card{display:flex;align-items:center;gap:11px;padding:12px;margin:8px 0;border:1px solid #303958;border-radius:16px;background:linear-gradient(145deg,#171e39,#10152a);transition:border-color .2s,box-shadow .2s}
+.achievement-card.unlocked{border-color:#7869c5;background:linear-gradient(145deg,#29274d,#132335);box-shadow:0 0 16px #9384ff1b}
+.achievement-card.locked{opacity:.86}
+.achievement-card .achievement-icon{width:45px;height:45px;flex:none;background:#252c4c;border:1px solid #3a4468}
+.achievement-content{flex:1;min-width:0}
+.achievement-content strong{display:block;font-size:12px}
+.achievement-content small{display:block;color:var(--muted);font-size:10px;margin:2px 0 8px}
+.reward-progress{height:5px;border-radius:8px;background:#29314c;overflow:hidden}
+.reward-progress i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#9c8aff,#9be7d1);transition:width .35s}
+.reward-count{font-size:9px;color:#b8c5e5;display:block;margin-top:5px}
+.reward-status{font-size:13px;color:#b7efd9;flex:none}
+.planet-art-dot{overflow:hidden;border:1px solid #ffffff30}
+.planet-art-dot:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 28% 23%,#ffffff66,transparent 38%),radial-gradient(circle at 72% 80%,#0006,transparent 42%);box-shadow:inset -2px -2px 4px #0005}
+.mercury-dot{background:radial-gradient(circle at 25% 25%,#d8d6dd,#9998a8 60%,#54556c)!important}
+.venus-dot{background:radial-gradient(circle at 28% 25%,#ffe5b4,#e0a966 58%,#a96645)!important}
+.earth-dot{background:radial-gradient(circle at 30% 22%,#b8f4ff,#3d91dd 56%,#174887)!important}
+.mars-dot{background:radial-gradient(circle at 28% 24%,#ffc9a5,#d87862 58%,#803b37)!important}
+.jupiter-dot{background:repeating-linear-gradient(0deg,#d9ae88 0 3px,#b67d5d 3px 5px,#efcfaa 5px 8px)!important}
+.saturn-dot{background:radial-gradient(circle at 30% 24%,#fff0c3,#d6b276 58%,#987346)!important}
+.uranus-dot{background:radial-gradient(circle at 30% 24%,#d6ffff,#76ced8 58%,#3c7d9d)!important}
+.neptune-dot{background:radial-gradient(circle at 30% 24%,#c5ddff,#5c83df 58%,#29477f)!important}
+.pluto-dot{background:radial-gradient(circle at 30% 24%,#f3e1dd,#bca2a9 58%,#75677f)!important}
+.saturn-dot:before{content:"";position:absolute;width:175%;height:44%;left:-38%;top:30%;border:2px solid #cdbb91aa;border-radius:50%;transform:rotate(-24deg);z-index:1}
+@media(max-width:360px){.achievement-card{gap:8px;padding:9px}.task-state{display:none}}
