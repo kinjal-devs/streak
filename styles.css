@@ -251,3 +251,25 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 .pluto-dot{width:10px;height:10px;background:radial-gradient(circle at 25% 25%,#f5e8dc,#bca7a8 45%,#7a6a79)!important}
 #universe .orbit-art{border-color:#aabaff23;box-shadow:0 0 3px #b3c1ff08}
 @media(max-width:400px){.planet-label{font-size:8px}}
+
+
+/* Universe planet rendering: richer light, shadow, atmosphere and scale. */
+#universe .simple-universe{touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+#universe .solar-system-art{width:300px;height:300px}
+#universe .sun-art{width:52px;height:52px;background:radial-gradient(circle at 29% 24%,#fffbe0 0 8%,#fff0a6 20%,#ffc45f 48%,#f18a3d 73%,#a9432c 100%);box-shadow:inset -7px -6px 12px #8c3e2a55,0 0 18px #ffd27caa,0 0 48px #ff9f4666,0 0 85px #ff9f462c}
+#universe .planet-art-dot{isolation:isolate;overflow:visible;box-shadow:inset -3px -3px 6px #050816a8, inset 1px 1px 3px #ffffff75,0 0 9px #a9bfff30;filter:saturate(1.08)}
+#universe .planet-art-dot:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 28% 22%,#ffffffb8 0, #ffffff48 13%,transparent 38%),linear-gradient(125deg,transparent 35%,#05081722 65%,#02040c99 100%);pointer-events:none}
+#universe .mercury-dot{width:10px;height:10px;background:radial-gradient(circle at 32% 26%,#e8e6e7 0,#b5b4bd 35%,#858796 70%,#4c5064 100%)}
+#universe .venus-dot{width:13px;height:13px;background:radial-gradient(ellipse at 28% 22%,#fff0c9 0,#e7c18a 38%,#bd8654 73%,#70472f 100%);box-shadow:inset -3px -3px 6px #57351f99,0 0 9px #e5b77b35}
+#universe .earth-dot{width:17px;height:17px;background:radial-gradient(ellipse at 28% 22%,#e2fbff 0,#72cfff 23%,#277bc6 57%,#12396f 100%);box-shadow:inset -4px -3px 7px #061c4caa,0 0 11px #5dbdff55}
+#universe .earth-dot:after{content:"";position:absolute;inset:18% 15%;border-radius:45% 60% 38% 55%;background:#5fae72;clip-path:polygon(12% 8%,48% 0,58% 22%,83% 18%,92% 45%,70% 54%,75% 83%,43% 100%,31% 69%,0 55%);opacity:.95;box-shadow:inset -2px -1px 3px #214d35}
+#universe .mars-dot{width:12px;height:12px;background:radial-gradient(circle at 28% 22%,#ffd5b5 0,#e58b69 37%,#b85c47 72%,#632e2d 100%)}
+#universe .jupiter-dot{width:27px;height:27px;background:radial-gradient(ellipse at 27% 22%,#fff0d3 0,#e5c39b 25%,transparent 47%),repeating-linear-gradient(0deg,#a96f56 0 3px,#e9cba5 3px 6px,#c18d6d 6px 9px,#f0d9b8 9px 12px,#b8795e 12px 15px);box-shadow:inset -6px -4px 8px #53352d99,0 0 10px #d4a77b35}
+#universe .jupiter-dot:after{content:"";position:absolute;width:23%;height:13%;left:47%;top:56%;border-radius:50%;background:#a94e3e;box-shadow:inset 0 1px 2px #f8c6a5}
+#universe .saturn-dot{width:22px;height:22px;background:radial-gradient(circle at 28% 22%,#fff0c8 0,#e3c68f 36%,#b18a55 72%,#6e5236 100%);box-shadow:inset -4px -4px 7px #503a2499,0 0 10px #d7bd8b40}
+#universe .saturn-dot:after{content:"";position:absolute;z-index:-1;width:190%;height:64%;left:-45%;top:18%;border:3px solid #dfcca2c9;border-left-color:#a98d61;border-bottom-color:#9c7a4f;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 3px #f4e0b0aa}
+#universe .uranus-dot{width:16px;height:16px;background:radial-gradient(circle at 28% 22%,#edffff 0,#a6e8e9 35%,#68b9c7 72%,#356d87 100%)}
+#universe .neptune-dot{width:16px;height:16px;background:radial-gradient(circle at 28% 22%,#d6eaff 0,#7199ec 36%,#3c5bb0 72%,#1d2e68 100%)}
+#universe .planet-art-dot:hover,#universe .planet-art-dot:focus-visible{filter:brightness(1.2) saturate(1.15);scale:1.18;outline:2px solid #d9d5ff;outline-offset:4px}
+#universe .planet-art-dot:focus-visible{z-index:5}
+@media(max-width:400px){#universe .solar-system-art{width:300px;height:300px}}
