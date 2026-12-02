@@ -285,3 +285,42 @@ dialog{border:1px solid #444c76;border-radius:20px;background:#11172d;color:var(
 #taskList .task-state{flex:0 0 auto}
 #taskList .task-edit,#taskList .task-remove{flex:0 0 auto}
 @media(max-width:380px){#taskList .task-row{gap:6px;padding:8px}#taskList .task-state{font-size:7px;padding:4px}}
+
+
+/* Planet-linked project planner inside Trackers */
+.project-intro{margin:5px 0 0;color:#9eabc9;font-size:11px;line-height:1.5}
+.project-create-form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(125px,.9fr);gap:9px;margin:14px 0 18px}
+.project-create-form>input,.project-planet-select select,.phase-task-form input,.add-phase-form input{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:11px;border:1px solid #303b5d;background:#0d1428;color:#e8edff;font:inherit;font-size:12px}
+.project-planet-select{display:flex;flex-direction:column;gap:5px;color:#aab6d6;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.project-create-form>.primary-btn{grid-column:1/-1;width:100%}
+.project-list{display:grid;gap:13px}
+.project-card{min-width:0;padding:14px;border:1px solid #303a5b;border-radius:17px;background:linear-gradient(145deg,#171f3a,#101629 78%);box-shadow:0 8px 24px #0002}
+.project-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.project-card-head .eyebrow{margin:0 0 5px;color:#a9b7e0;font-size:8px;letter-spacing:.13em}
+.project-card-head h3{margin:0;color:#f0f2ff;font-size:17px;overflow-wrap:anywhere}
+.project-card-head small{display:block;margin-top:5px;color:#9eabc9;font-size:10px}
+.project-planet-mark{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#c9c2ff,#756ac5 60%,#343c70);color:#fff;box-shadow:0 0 17px #9589e955}
+.project-progress{height:5px;margin:12px 0 15px;border-radius:8px;background:#29324d;overflow:hidden}
+.project-progress i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#a18eff,#8ce2ca);transition:width .25s}
+.project-phases{display:grid;gap:10px}
+.project-phase{padding:11px;border:1px solid #293553;border-radius:13px;background:#0d1425a8}
+.phase-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.phase-heading strong{font-size:12px;color:#e5eaff;overflow-wrap:anywhere}
+.phase-heading strong span{display:inline-block;margin-right:5px;color:#9d91e8;font-size:9px;letter-spacing:.08em}
+.phase-heading small{flex:none;color:#a9b6d5;font-size:9px}
+.phase-task-list{display:grid;gap:6px}
+.phase-task{display:flex;align-items:center;gap:9px;min-width:0;padding:7px 8px;border-radius:9px;background:#1a233b;color:#dce3fa;font-size:11px}
+.phase-task input{appearance:none;-webkit-appearance:none;display:grid;place-content:center;flex:0 0 19px;width:19px;height:19px;margin:0;border:1.5px solid #8e9bbd;border-radius:6px;background:#10182c}
+.phase-task input:checked{border-color:#72d6b0;background:#72d6b0}
+.phase-task input:checked:after{content:"✓";color:#10251f;font-size:13px;font-weight:900}
+.phase-task span{min-width:0;overflow-wrap:anywhere}
+.phase-task.done span{text-decoration:line-through;color:#94a4b7;opacity:.75}
+.phase-empty{margin:3px 0 8px;color:#8391b3;font-size:10px}
+.phase-task-form{display:flex;gap:7px;margin-top:9px}
+.phase-task-form input{flex:1}
+.phase-task-form button{flex:0 0 36px;border:1px solid #4a4b78;border-radius:10px;background:#29294a;color:#e4dfff;font-size:19px}
+.add-phase-form{display:flex;gap:8px;margin-top:12px}
+.add-phase-form input{flex:1}
+.add-phase-form .soft-btn{flex:none;padding:9px 11px;font-size:10px}
+.project-empty{padding:18px 12px;text-align:center;border:1px dashed #3a4566;border-radius:13px;color:#a2afcf;font-size:11px;line-height:1.6}
+@media(max-width:380px){.project-card{padding:11px}.project-create-form{grid-template-columns:1fr}.project-create-form>.primary-btn{grid-column:auto}.add-phase-form{flex-direction:column}.add-phase-form .soft-btn{width:100%}}
